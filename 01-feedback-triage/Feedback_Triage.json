@@ -94,30 +94,6 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "66ccaa99-a205-429c-b4b8-fe0aa79d0d2f",
-              "name": "category",
-              "value": "Billing",
-              "type": "string"
-            }
-          ]
-        },
-        "includeOtherFields": true,
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.5,
-      "position": [
-        576,
-        128
-      ],
-      "id": "f073abbb-7de9-47c7-b074-40bba314f44a",
-      "name": "Edit Fields"
-    },
-    {
-      "parameters": {
         "operation": "append",
         "documentId": {
           "__rl": true,
@@ -209,6 +185,102 @@
           "name": "Google Sheets account"
         }
       }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b4077259-9de1-4aad-b06d-091d8a383d84",
+              "name": "category",
+              "value": "Bug",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        576,
+        -160
+      ],
+      "id": "7fb04692-ff47-44e0-b348-cbb0aae46c4e",
+      "name": "Set Bug"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "af1039b2-6af9-48bb-bfaa-a3873529ef10",
+              "name": "category",
+              "value": "Feature",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        576,
+        -16
+      ],
+      "id": "53fd1a10-5a6e-41bb-b8d1-ca0e60389aeb",
+      "name": "Set Feature"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "96c7af6f-99f0-41ce-b7fc-c2983078d127",
+              "name": "category",
+              "value": "Billing",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        576,
+        128
+      ],
+      "id": "2235d317-96de-4e45-998c-1e1810a03f78",
+      "name": "Set Billing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cc489e8c-685f-4eff-b675-dafed21547cd",
+              "name": "category",
+              "value": "Other",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        576,
+        272
+      ],
+      "id": "54aa18b2-a57a-49d7-b30c-69819e9f56f2",
+      "name": "Set Other"
     }
   ],
   "pinData": {},
@@ -237,18 +309,70 @@
     },
     "Text Classifier": {
       "main": [
-        [],
-        [],
         [
           {
-            "node": "Edit Fields",
+            "node": "Set Bug",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Feature",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Billing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Other",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Edit Fields": {
+    "Set Bug": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Feature": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Billing": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Other": {
       "main": [
         [
           {
